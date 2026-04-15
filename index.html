@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>calculator</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 150vh;
+        background-color: rgb(3, 66, 91);
+        font-family: sans-serif;
+      }
+
+      .calculator {
+        background-color: lightgrey;
+        padding: 15px;
+        border-radius: 25px;
+        width: 350px;
+      }
+      .display {
+        width: 100%;
+        height: 80px;
+        background: white;
+        color: saddlebrown;
+        font-size: 28px;
+        text-align: right;
+        padding: 10px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        box-sizing: border-box;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+      }
+
+      button {
+        height: 55px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .number {
+        background: #3333338f;
+        color: white;
+      }
+      .operator {
+        background: rgb(4, 117, 92);
+        color: white;
+      }
+      .equal {
+        background: green;
+        color: white;
+        grid-column: span 2;
+      }
+      .clear {
+        background: red;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <h1
+        style="
+          text-align: center;
+          font-size: 25px;
+          color: black;
+          text-decoration: underline;
+          text-decoration-color: black;
+        "
+      >
+        Calculate
+      </h1>
+      <div class="display" id="screen"></div>
+
+      <div class="buttons">
+        <button class="clear" onclick="clearScreen()">C</button>
+        <button class="clear" onclick="removeLast()">DEL</button>
+        <button class="operator" onclick="addValue('/')">÷</button>
+        <button class="operator" onclick="addValue('*')">×</button>
+
+        <button class="number" onclick="addValue('7')">7</button>
+        <button class="number" onclick="addValue('8')">8</button>
+        <button class="number" onclick="addValue('9')">9</button>
+        <button class="operator" onclick="addValue('-')">−</button>
+
+        <button class="number" onclick="addValue('4')">4</button>
+        <button class="number" onclick="addValue('5')">5</button>
+        <button class="number" onclick="addValue('6')">6</button>
+        <button class="operator" onclick="addValue('+')">+</button>
+
+        <button class="number" onclick="addValue('1')">1</button>
+        <button class="number" onclick="addValue('2')">2</button>
+        <button class="number" onclick="addValue('3')">3</button>
+        <button class="number" onclick="addValue('.')">.</button>
+
+        <button class="number" onclick="addValue('0')">0</button>
+        <button class="equal" onclick="findAnswer()">=</button>
+      </div>
+    </div>
+
+    <script>
+      let screen = document.getElementById("screen");
+
+      // Add number or operator
+      function addValue(value) {
+        if (screen.innerText == "0") {
+          screen.innerText = value;
+        } else {
+          screen.innerText = screen.innerText + value;
+        }
+      }
+
+      // Clear everything
+      function clearScreen() {
+        screen.innerText = "0";
+      }
+
+      // Remove last character
+      function removeLast() {
+        var currentText = screen.innerText;
+        var newText = currentText.slice(0, currentText.length - 1);
+
+        if (newText == "") {
+          screen.innerText = "0";
+        } else {
+          screen.innerText = newText;
+        }
+      }
+
+      // Calculate result
+      function findAnswer() {
+        var expression = screen.innerText;
+        var answer = eval(expression);
+
+        screen.innerText = answer;
+      }
+    </script>
+  </body>
+</html>
